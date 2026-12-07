@@ -1,0 +1,178 @@
+/* ---------- Variables ---------- */
+:root {
+  --fondo: #f7f5f5;
+  --blanco: #ffffff;
+  --texto: #1f2430;
+  --texto-suave: #7a7f8c;
+  --borde: #e6e6e1;
+  --primario: #3f3fb0;
+  --primario-oscuro: #33339a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---------- Tarjeta ---------- */
+.login-box {
+  width: 100%;
+  max-width: 550px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  padding: 52px 52px 56px;
+  box-shadow: 0 12px 36px rgba(31, 36, 48, 0.1);
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.logo img,
+.login-logo {
+  height: 95px !important;
+  max-height: 95px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  display: block;
+  margin: 0 auto 12px auto;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+.lema {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+/* ---------- Selector de rol ---------- */
+.roles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 5px;
+  margin-bottom: 28px;
+  background: var(--primario);
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(63, 63, 176, 0.3);
+}
+.roles input { position: absolute; opacity: 0; pointer-events: none; }
+.roles label {
+  padding: 8px 0;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--blanco);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.roles input:checked + label { background: var(--blanco); color: var(--primario); }
+.roles input:focus-visible + label { outline: 3px solid #9b9be0; outline-offset: 1px; }
+
+/* ---------- Campos ---------- */
+.campo-etiqueta {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.campo {
+  position: relative;
+  margin-bottom: 20px;
+}
+.campo input {
+  width: 100%;
+  height: 54px;
+  padding: 0 52px 0 18px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--texto);
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.campo input::placeholder { color: #b9bcc6; }
+.campo input:focus {
+  border-color: var(--primario);
+  box-shadow: 0 0 0 3px rgba(63, 63, 176, 0.15);
+}
+
+.icono {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #9a9ea9;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.campo > .icono {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  pointer-events: none;
+}
+.ojo {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 52px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.ojo:hover .icono { stroke: var(--primario); }
+.ojo:focus-visible { outline: 3px solid #9b9be0; border-radius: 8px; }
+
+/* ---------- Botón ---------- */
+.entrar {
+  display: block;
+  width: 270px;
+  max-width: 100%;
+  margin: 40px auto 0;
+  padding: 16px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--blanco);
+  background: var(--primario);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.entrar:hover { background: var(--primario-oscuro); }
+.entrar:focus-visible { outline: 3px solid #9b9be0; outline-offset: 2px; }
+
+@media (max-width: 480px) {
+  .login-box { padding: 36px 24px 40px; }
+  .logo img,
+  .login-logo { height: 80px !important; max-height: 80px !important; }
+}

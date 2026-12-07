@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EdúTrack · Pase de Lista</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3f3fb0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="EdúTrack">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=8">
+</head>
+<body class="cargando">
+  <div class="contenedor">
+
+    <header class="encabezado">
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="EdúTrack" class="logo-img" style="height: 55px; width: auto; max-width: 100%;">
+      </a>
+      <p class="lema">Bienvenido, <span id="nombre-usuario"></span> (<span id="rol-usuario"></span>)</p>
+    </header>
+
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">Principal</a></li>
+        <li class="solo-admin oculto"><a href="admin.html">Panel Admin</a></li>
+        <li><a href="clases.html">Mis Clases</a></li>
+        <li><a href="panel.html" class="activo" id="nav-panel">Pase de lista</a></li>
+      </ul>
+      <a href="#" class="btn btn-borde" data-cerrar-sesion>Cerrar sesión</a>
+    </nav>
+
+    <div id="mensaje"></div>
+
+    <div class="cuerpo">
+      <main class="noticias">
+        <h1>Registro de asistencia · <span id="titulo-fecha"></span></h1>
+        <p style="margin-bottom: 16px; color: var(--texto-suave); font-weight: 500;" id="titulo-clase"></p>
+
+        <!-- Selector de fecha (formulario GET normal: recarga con ?fecha=) -->
+        <form method="GET" action="panel.html" class="tarjeta" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+          <input type="hidden" name="clase_id" id="input-clase-id">
+          <label for="fecha" style="font-weight: 600; font-size: 0.9rem;">Fecha del pase de lista:</label>
+          <input type="date" id="fecha" name="fecha" class="control-chico" style="padding: 8px 10px;">
+          <button type="submit" class="btn btn-primario">Cargar fecha</button>
+          <a href="panel.html" class="btn btn-borde" id="btn-hoy">Hoy</a>
+          <a href="pase_qr.html" class="btn btn-primario oculto" id="btn-pase-qr">Pase rápido (QR / PIN)</a>
+        </form>
+
+        <!-- Buscador y botón rápido -->
+        <div class="tarjeta" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+          <input type="text" id="buscador-alumnos" class="control-chico" style="flex: 1; padding: 9px 12px;"
+                 placeholder="Buscar alumno por nombre o control...">
+          <button type="button" id="btn-todos-presentes" class="btn btn-borde">Marcar todos presentes</button>
+        </div>
+
+        <!-- Formulario de pase de lista (se envía a backend/api/asistencias.php) -->
+        <form data-api="asistencias.php" class="tarjeta tabla-scroll" id="form-lista">
+          <input type="hidden" name="accion" value="guardar_asistencia">
+          <input type="hidden" name="clase_id" id="form-clase-id">
+          <input type="hidden" name="fecha" id="form-fecha">
+          <div id="contenido-lista"><p style="color: var(--texto-suave);">Cargando...</p></div>
+        </form>
+
+        <!-- Historial de asistencias de la clase -->
+        <h1 style="margin-top: 28px;">Historial de asistencias</h1>
+        <div class="tarjeta tabla-scroll" id="contenido-historial"></div>
+      </main>
+
+      <!-- Barra lateral: se actualiza en vivo al cambiar los estados -->
+      <aside class="lateral">
+        <section class="tarjeta">
+          <h3>Resumen del día</h3>
+          <div class="datos" style="grid-template-columns: repeat(2, 1fr); gap: 12px;">
+            <div><span class="dato verde" id="cont-asistencias">0</span><small>Asistencias</small></div>
+            <div><span class="dato rojo" id="cont-faltas">0</span><small>Faltas</small></div>
+            <div><span class="dato ambar" id="cont-retardos">0</span><small>Retardos</small></div>
+            <div><span class="dato" id="cont-justificadas" style="color: var(--primario);">0</span><small>Justificadas</small></div>
+          </div>
+          <p class="etiqueta">Porcentaje de asistencia: <span id="texto-porcentaje">0%</span></p>
+          <div class="barra"><div class="barra-relleno" id="barra-progreso" style="width: 0%"></div></div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="pie">
+      <p>Derechos reservados 2026 · EdúTrack</p>
+    </footer>
+  </div>
+
+  <script src="js/comun.js"></script>
+  <script src="js/panel.js"></script>
+</body>
+</html>

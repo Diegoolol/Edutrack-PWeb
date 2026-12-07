@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduTrack · Control de asistencias escolares</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3f3fb0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="EdúTrack">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=8">
+</head>
+<body>
+
+  <div class="contenedor">
+
+    <header class="encabezado">
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="EdúTrack" class="logo-img" height="55" style="height: 55px !important; max-height: 55px !important; width: auto !important; max-width: 100% !important;">
+      </a>
+      <p class="lema">Control de asistencias escolares</p>
+    </header>
+
+    <nav class="menu" aria-label="Navegación principal">
+      <ul id="menu-lista">
+        <li><a href="index.html" class="activo">Principal</a></li>
+        <!-- Aquí index.js agrega los enlaces según el rol -->
+        <li><a href="#noticias">Noticias</a></li>
+        <li><a href="#ayuda">Ayuda</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <a href="login.html" class="btn btn-primario" id="btn-sesion">Iniciar sesión</a>
+    </nav>
+
+    <!-- Mensajes (por ejemplo al registrar asistencia con PIN desde aquí) -->
+    <div id="mensaje"></div>
+
+    <!-- ===================== SLIDER ===================== -->
+    <section class="slider" id="slider" aria-roledescription="carrusel" aria-label="Destacados de EdúTrack">
+      <div class="slider-pista">
+
+        <!-- Slide 1 · data-acento cambia el color de la franja superior y del punto activo -->
+        <article class="slide slide-1" data-acento="" aria-roledescription="diapositiva" aria-label="1 de 3">
+          <div>
+            <span class="slide-etiqueta">Pase de lista rápido</span>
+            <h2>Registra la asistencia en segundos con QR o PIN</h2>
+            <p>El maestro proyecta un código temporal y cada alumno confirma su asistencia desde su celular. Al cerrar, las faltas se marcan solas.</p>
+            <div class="slide-botones">
+              <a href="login.html" class="btn btn-primario" id="cta-1">Iniciar sesión</a>
+              <a href="#como-funciona" class="btn btn-borde">¿Cómo funciona?</a>
+            </div>
+          </div>
+          <div class="slide-ilustracion" aria-hidden="true">
+            <!-- Celular con código -->
+            <svg viewBox="0 0 220 200">
+              <rect x="62" y="10" width="96" height="180" rx="16" fill="#fff" stroke="#3f3fb0" stroke-width="3"/>
+              <rect x="92" y="20" width="36" height="5" rx="2.5" fill="#c9c9ec"/>
+              <rect x="78" y="40" width="64" height="64" rx="8" fill="#eef2ff"/>
+              <g fill="#3f3fb0">
+                <rect x="84" y="46" width="16" height="16" rx="3"/><rect x="120" y="46" width="16" height="16" rx="3"/>
+                <rect x="84" y="82" width="16" height="16" rx="3"/><rect x="106" y="68" width="8" height="8" rx="1"/>
+                <rect x="120" y="84" width="6" height="6" rx="1"/><rect x="130" y="74" width="6" height="6" rx="1"/>
+                <rect x="106" y="48" width="6" height="10" rx="1"/><rect x="104" y="86" width="10" height="6" rx="1"/>
+              </g>
+              <rect x="78" y="116" width="64" height="18" rx="5" fill="#3f3fb0"/>
+              <text x="110" y="129" text-anchor="middle" font-family="Montserrat, Arial" font-size="10" font-weight="700" fill="#fff" letter-spacing="2">482910</text>
+              <rect x="84" y="146" width="52" height="6" rx="3" fill="#e6e6e1"/>
+              <rect x="92" y="158" width="36" height="6" rx="3" fill="#e6e6e1"/>
+              <circle cx="160" cy="150" r="22" fill="#1e9e4a" stroke="#fff" stroke-width="4"/>
+              <path d="M150 150 l7 7 l13 -14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Slide 2 -->
+        <article class="slide slide-2" data-acento="verde" aria-roledescription="diapositiva" aria-label="2 de 3">
+          <div>
+            <span class="slide-etiqueta">Seguimiento por ciclo</span>
+            <h2>Consulta tu porcentaje de asistencia cuando quieras</h2>
+            <p>Asistencias, faltas, retardos y faltas justificadas por materia, filtradas por ciclo escolar y siempre actualizadas.</p>
+            <div class="slide-botones">
+              <a href="#ayuda" class="btn btn-primario" id="cta-2">Ver ayuda</a>
+            </div>
+          </div>
+          <div class="slide-ilustracion" aria-hidden="true">
+            <!-- Gráfica de barras y porcentaje -->
+            <svg viewBox="0 0 220 200">
+              <rect x="20" y="20" width="180" height="160" rx="14" fill="#fff" stroke="#cfe9d8" stroke-width="2"/>
+              <rect x="44" y="110" width="18" height="46" rx="4" fill="#cfe9d8"/>
+              <rect x="72" y="88" width="18" height="68" rx="4" fill="#a8dcbb"/>
+              <rect x="100" y="98" width="18" height="58" rx="4" fill="#cfe9d8"/>
+              <rect x="128" y="70" width="18" height="86" rx="4" fill="#a8dcbb"/>
+              <rect x="156" y="58" width="18" height="98" rx="4" fill="#1e9e4a"/>
+              <line x1="38" y1="160" x2="182" y2="160" stroke="#e6e6e1" stroke-width="2"/>
+              <circle cx="68" cy="56" r="22" fill="none" stroke="#e7f6ec" stroke-width="7"/>
+              <circle cx="68" cy="56" r="22" fill="none" stroke="#1e9e4a" stroke-width="7" stroke-linecap="round"
+                      stroke-dasharray="124 139" transform="rotate(-90 68 56)"/>
+              <text x="68" y="60" text-anchor="middle" font-family="Montserrat, Arial" font-size="11" font-weight="700" fill="#1e9e4a">90%</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Slide 3 -->
+        <article class="slide slide-3" data-acento="ambar" aria-roledescription="diapositiva" aria-label="3 de 3">
+          <div>
+            <span class="slide-etiqueta">Avisos escolares</span>
+            <h2>Mantente al día con las noticias y fechas importantes</h2>
+            <p>Revisa los avisos de Control Escolar, el calendario del ciclo y los datos de contacto si necesitas apoyo.</p>
+            <div class="slide-botones">
+              <a href="#noticias" class="btn btn-primario">Leer noticias</a>
+              <a href="#contacto" class="btn btn-borde">Contacto</a>
+            </div>
+          </div>
+          <div class="slide-ilustracion" aria-hidden="true">
+            <!-- Calendario -->
+            <svg viewBox="0 0 220 200">
+              <rect x="30" y="34" width="160" height="146" rx="14" fill="#fff" stroke="#f0d2b0" stroke-width="2"/>
+              <path d="M30 48 a14 14 0 0 1 14 -14 h132 a14 14 0 0 1 14 14 v20 h-160 z" fill="#d9822b"/>
+              <rect x="62" y="22" width="8" height="24" rx="4" fill="#a95f17"/><rect x="150" y="22" width="8" height="24" rx="4" fill="#a95f17"/>
+              <g fill="#f7e6d2">
+                <rect x="48" y="82" width="22" height="18" rx="4"/><rect x="78" y="82" width="22" height="18" rx="4"/>
+                <rect x="108" y="82" width="22" height="18" rx="4"/><rect x="138" y="82" width="22" height="18" rx="4"/>
+                <rect x="48" y="108" width="22" height="18" rx="4"/><rect x="108" y="108" width="22" height="18" rx="4"/>
+                <rect x="138" y="108" width="22" height="18" rx="4"/>
+                <rect x="48" y="134" width="22" height="18" rx="4"/><rect x="78" y="134" width="22" height="18" rx="4"/>
+                <rect x="108" y="134" width="22" height="18" rx="4"/>
+              </g>
+              <rect x="78" y="108" width="22" height="18" rx="4" fill="#3f3fb0"/>
+              <circle cx="170" cy="158" r="20" fill="#fff" stroke="#3f3fb0" stroke-width="3"/>
+              <path d="M170 148 v11 l7 5" fill="none" stroke="#3f3fb0" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </article>
+      </div>
+
+      <button type="button" class="slider-flecha anterior" aria-label="Diapositiva anterior">&#8249;</button>
+      <button type="button" class="slider-flecha siguiente" aria-label="Diapositiva siguiente">&#8250;</button>
+      <div class="slider-puntos" role="group" aria-label="Elegir diapositiva"></div>
+    </section>
+
+    <!-- ===================== CIFRAS =====================
+         Solo para admin (todo el sistema) y maestro (solo sus clases).
+         index.js crea las tarjetas con los datos de backend/api/estadisticas.php -->
+    <section class="cifras oculto" id="cifras" aria-label="Cifras del ciclo"></section>
+
+    <div class="cuerpo">
+
+      <main class="noticias">
+
+        <!-- ===================== ¿CÓMO FUNCIONA? ===================== -->
+        <section id="como-funciona" style="margin-bottom: 8px;">
+          <h1>¿Cómo funciona?</h1>
+          <div class="pasos">
+            <article class="tarjeta">
+              <div class="paso-num">1</div>
+              <h2>El maestro abre el pase</h2>
+              <p>Desde <strong>Mis Clases</strong> genera un QR y un PIN que duran unos minutos.</p>
+            </article>
+            <article class="tarjeta">
+              <div class="paso-num">2</div>
+              <h2>El alumno confirma</h2>
+              <p>Escanea el QR o escribe el PIN en su portal. Su nombre aparece en vivo en la pantalla del maestro.</p>
+            </article>
+            <article class="tarjeta">
+              <div class="paso-num">3</div>
+              <h2>Todo queda registrado</h2>
+              <p>Al cerrar, los ausentes reciben falta automática y cada quien consulta su porcentaje por ciclo.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="noticias">
+          <h1>Noticias de la escuela</h1>
+
+          <article class="tarjeta">
+            <time datetime="2026-11-29">Domingo, 29 de noviembre de 2026</time>
+            <h2>Cierre de registros y revisión de justificantes</h2>
+            <p>Se recuerda a los docentes registrar las faltas justificadas con su comentario correspondiente antes del cierre de cada semana en el módulo de Pase de lista.</p>
+          </article>
+
+          <article class="tarjeta">
+            <time datetime="2026-11-15">Domingo, 15 de noviembre de 2026</time>
+            <h2>Consulta de porcentaje de asistencia por ciclo escolar</h2>
+            <p>Los alumnos ya pueden consultar su historial, materias y porcentaje de asistencia filtrando por ciclo escolar desde su portal personal.</p>
+          </article>
+
+          <article class="tarjeta">
+            <time datetime="2026-11-01">Domingo, 1 de noviembre de 2026</time>
+            <h2>Acceso inicial para alumnos y restablecimiento de claves</h2>
+            <p>Los alumnos ingresan con su número de control como usuario y contraseña inicial. Si olvidan su clave, pueden solicitar el restablecimiento con el administrador.</p>
+          </article>
+        </section>
+
+        <section id="ayuda" style="margin-top: 28px;">
+          <h1>Ayuda y preguntas frecuentes</h1>
+
+          <article class="tarjeta">
+            <h2>¿Cómo inicio sesión según mi rol?</h2>
+            <p>Selecciona tu rol (<strong>Admin</strong>, <strong>Maestro</strong> o <strong>Alumno</strong>) en la pantalla de acceso, escribe tu usuario o número de control y tu contraseña.</p>
+          </article>
+
+          <article class="tarjeta">
+            <h2>¿Cómo pasa lista un maestro en otra fecha o agrega una falta justificada?</h2>
+            <p>Entra a <strong>Mis Clases</strong>, haz clic en <strong>Pasar lista</strong> en la clase deseada, elige el día en el selector de fecha, selecciona <strong>Falta justificada</strong> y anota el motivo en el campo de comentario.</p>
+          </article>
+
+          <article class="tarjeta">
+            <h2>¿Qué hago si olvidé mi contraseña?</h2>
+            <p>Los alumnos y maestros pueden solicitar al administrador que restablezca su contraseña a la clave por defecto; una vez dentro, se recomienda cambiarla desde el panel lateral.</p>
+          </article>
+        </section>
+
+        <section id="contacto" style="margin-top: 28px;">
+          <h1>Contacto y soporte escolar</h1>
+
+          <article class="tarjeta">
+            <h2>Coordinación Académica y Control Escolar</h2>
+            <p style="margin-bottom: 8px;"><strong>Correo:</strong> soporte.edutrack@cancun.tecnm.mx</p>
+            <p style="margin-bottom: 8px;"><strong>Teléfono:</strong> (998) 000-1234 · Ext. 104</p>
+            <p style="margin-bottom: 0;"><strong>Horario de atención:</strong> Lunes a viernes de 8:00 a 16:00 hrs.</p>
+          </article>
+        </section>
+
+      </main>
+
+      <aside class="lateral">
+
+        <!-- Sin sesión -->
+        <section class="tarjeta" id="acceso-invitado">
+          <h3>Acceso</h3>
+          <p>Ingresa con tu número de control o tu usuario.</p>
+          <a href="login.html" class="btn btn-primario btn-bloque">Iniciar sesión</a>
+        </section>
+
+        <!-- Con sesión (index.js lo muestra) -->
+        <section class="tarjeta oculto" id="acceso-usuario">
+          <h3>Sesión activa</h3>
+          <p>Hola, <strong id="usuario-nombre"></strong> (<span id="usuario-rol"></span>).</p>
+          <a href="#" id="btn-ir-panel" class="btn btn-primario btn-bloque">Ir a mi panel</a>
+        </section>
+
+        <section class="tarjeta oculto" id="tarjeta-resumen">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px;">
+            <h3 style="margin-bottom: 0;" id="titulo-resumen">Resumen del ciclo</h3>
+            <form method="GET" action="index.html">
+              <select name="ciclo" id="select-ciclo" onchange="this.form.submit()"
+                      style="padding: 4px 8px; border: 1px solid var(--borde); border-radius: 6px; font-family: inherit; font-size: 0.8rem;">
+              </select>
+            </form>
+          </div>
+
+          <div class="datos">
+            <div><span class="dato verde" id="cont-asistencias">0</span><small>Asistencias</small></div>
+            <div><span class="dato rojo" id="cont-faltas">0</span><small>Faltas</small></div>
+            <div><span class="dato ambar" id="cont-retardos">0</span><small>Retardos</small></div>
+          </div>
+          <p class="etiqueta">Porcentaje de asistencia (<span id="texto-porcentaje">0%</span>)</p>
+          <div class="barra"><div class="barra-relleno" id="barra-progreso" style="width: 0%"></div></div>
+        </section>
+
+        <!-- Accesos rápidos según el rol (index.js lo llena y lo muestra) -->
+        <section class="tarjeta oculto" id="tarjeta-accesos">
+          <h3 id="titulo-accesos">Accesos rápidos</h3>
+          <div id="contenido-accesos"></div>
+        </section>
+
+        <!-- Calendario escolar.
+             Fechas de ejemplo: edítalas con las fechas reales de tu escuela.
+             index.js atenúa automáticamente las fechas que ya pasaron. -->
+        <section class="tarjeta">
+          <h3>Calendario escolar</h3>
+          <ul class="calendario">
+            <li data-fecha="2026-12-11">
+              <div class="cal-fecha"><strong>11</strong><span>dic</span></div>
+              <div>Último día para registrar faltas justificadas</div>
+            </li>
+            <li data-fecha="2026-12-15">
+              <div class="cal-fecha"><strong>15</strong><span>dic</span></div>
+              <div>Cierre del ciclo escolar 2026-2</div>
+            </li>
+            <li data-fecha="2026-12-21">
+              <div class="cal-fecha"><strong>21</strong><span>dic</span></div>
+              <div>Inicio de vacaciones de invierno</div>
+            </li>
+            <li data-fecha="2027-01-25">
+              <div class="cal-fecha"><strong>25</strong><span>ene</span></div>
+              <div>Inicio del ciclo escolar 2027-1</div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="tarjeta">
+          <h3>Acerca de</h3>
+          <p>EduTrack es el sistema escolar para registrar y consultar asistencias de alumnos.</p>
+          <a href="#contacto" class="btn btn-borde">Ver más</a>
+        </section>
+
+      </aside>
+    </div>
+
+    <footer class="pie">
+      <p>Derechos reservados 2026 · EduTrack</p>
+    </footer>
+
+  </div>
+
+  <script src="js/comun.js"></script>
+  <script src="js/slider.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

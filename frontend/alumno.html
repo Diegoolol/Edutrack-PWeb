@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EdúTrack · Portal del Alumno</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3f3fb0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="EdúTrack">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=8">
+</head>
+<body class="cargando">
+  <div class="contenedor">
+
+    <header class="encabezado">
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="EdúTrack" class="logo-img" height="55" style="height: 55px !important; max-height: 55px !important; width: auto !important; max-width: 100% !important;">
+      </a>
+      <p class="lema">Portal del Alumno · <span id="nombre-usuario"></span></p>
+    </header>
+
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html" id="nav-principal">Principal</a></li>
+        <li><a href="alumno.html" class="activo" id="nav-alumno">Mi Perfil y Materias</a></li>
+      </ul>
+      <a href="#" class="btn btn-borde" data-cerrar-sesion>Cerrar sesión</a>
+    </nav>
+
+    <div id="mensaje"></div>
+
+    <div class="cuerpo">
+      <!-- Materias e Historial -->
+      <main class="noticias">
+        <div class="barra-titulo">
+          <h1>Mis Materias</h1>
+          <form method="GET" action="alumno.html" class="filtro">
+            <label for="ciclo">Ciclo escolar:</label>
+            <select id="ciclo" name="ciclo" class="control-chico" onchange="this.form.submit()"></select>
+          </form>
+        </div>
+
+        <div class="tarjeta tabla-scroll" id="contenido-materias"><p>Cargando...</p></div>
+
+        <h1 style="margin-top: 24px;">Historial de asistencias (Ciclo <span class="texto-ciclo"></span>)</h1>
+        <div class="tarjeta tabla-scroll" id="contenido-historial"></div>
+      </main>
+
+      <!-- Barra lateral: PIN/QR, Unirse a clase, Perfil, Resumen y Cambiar contraseña -->
+      <aside class="lateral">
+        <section class="tarjeta" style="border-left: 4px solid var(--primario);">
+          <h3>Registrar asistencia (PIN / QR)</h3>
+          <p style="font-size: 0.85rem; margin-bottom: 10px;">Escribe el PIN de 6 dígitos o escanea el QR que proyectó tu maestro.</p>
+
+          <form data-api="alumno.php" id="form-pin">
+            <input type="hidden" name="accion" value="registrar_pin">
+            <input type="text" name="pin" id="input-pin" class="control input-pin" maxlength="6" placeholder="Ej. 482910" required>
+            <button type="submit" class="btn btn-primario btn-bloque" style="margin-bottom: 8px;">Confirmar asistencia</button>
+          </form>
+
+          <!-- Botón 1: Escáner en vivo (requiere HTTPS) -->
+          <button type="button" id="btn-escanear-qr" class="btn btn-borde btn-bloque" style="margin-bottom: 8px;">
+            Escanear QR en vivo
+          </button>
+
+          <!-- Botón 2: Foto al QR (funciona incluso en HTTP / Wi-Fi local) -->
+          <label for="input-foto-qr" class="btn btn-borde btn-bloque" style="display: block; text-align: center; cursor: pointer;">
+            Tomar foto al QR
+          </label>
+          <input type="file" id="input-foto-qr" accept="image/*" capture="environment" style="display: none;">
+
+          <div id="lector-qr" style="margin-top: 12px; display: none; overflow: hidden; border-radius: 8px;"></div>
+          <div id="lector-qr-foto" style="display: none;"></div>
+          <p id="error-camara" style="color: var(--rojo); font-size: 0.82rem; margin-top: 8px; display: none;"></p>
+        </section>
+
+        <section class="tarjeta">
+          <h3>Unirse a una clase</h3>
+          <p style="font-size: 0.85rem; margin-bottom: 10px;">Ingresa el código de 6 caracteres que te dio tu profesor.</p>
+          <form data-api="alumno.php">
+            <input type="hidden" name="accion" value="unirse_clase">
+            <input type="text" name="codigo_clase" class="control input-codigo" maxlength="10" placeholder="Ej. A7K9P2" required>
+            <button type="submit" class="btn btn-borde btn-bloque">Unirme a la clase</button>
+          </form>
+        </section>
+
+        <section class="tarjeta">
+          <h3>Mi Perfil</h3>
+          <p style="margin-bottom: 6px; color: var(--texto);"><strong>Nombre:</strong> <span id="perfil-nombre"></span></p>
+          <p style="margin-bottom: 6px; color: var(--texto);"><strong>No. Control:</strong> <span id="perfil-control"></span></p>
+          <p style="margin-bottom: 0; color: var(--texto);"><strong>Carrera:</strong> <span id="perfil-carrera"></span></p>
+        </section>
+
+        <section class="tarjeta">
+          <h3>Mi resumen (<span class="texto-ciclo"></span>)</h3>
+          <div class="datos" style="grid-template-columns: repeat(2, 1fr); gap: 12px;">
+            <div><span class="dato verde" id="cont-asistencias">0</span><small>Asistencias</small></div>
+            <div><span class="dato rojo" id="cont-faltas">0</span><small>Faltas</small></div>
+            <div><span class="dato ambar" id="cont-retardos">0</span><small>Retardos</small></div>
+            <div><span class="dato" id="cont-justificadas" style="color: var(--primario);">0</span><small>Justificadas</small></div>
+          </div>
+          <p class="etiqueta">Porcentaje de asistencia (<span id="texto-porcentaje">0%</span>)</p>
+          <div class="barra"><div class="barra-relleno" id="barra-progreso" style="width: 0%"></div></div>
+        </section>
+
+        <!-- Cambio de contraseña (va a backend/api/cuenta.php) -->
+        <section class="tarjeta">
+          <h3>Cambiar contraseña</h3>
+          <form data-api="cuenta.php">
+            <input type="hidden" name="accion" value="cambiar_pass">
+            <input type="password" name="pass_actual" class="control" placeholder="Contraseña actual" required>
+            <input type="password" name="pass_nueva" class="control" placeholder="Nueva contraseña"
+                   pattern="(?=.*[A-Z])(?=.*\d).{4,}"
+                   title="Debe tener al menos 4 caracteres, una letra mayúscula y un número." required>
+            <small class="ayuda">Mínimo 4 caracteres, 1 mayúscula y 1 número.</small>
+            <input type="password" name="pass_conf" class="control" placeholder="Confirmar nueva contraseña" required>
+            <button type="submit" class="btn btn-primario btn-bloque">Actualizar contraseña</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="pie">
+      <p>Derechos reservados 2026 · EdúTrack</p>
+    </footer>
+  </div>
+
+  <script src="js/html5-qrcode.min.js?v=2"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/alumno.js"></script>
+</body>
+</html>

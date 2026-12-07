@@ -1,0 +1,513 @@
+/* ---------- Variables ---------- */
+:root {
+  --fondo: #f7f5f5;
+  --blanco: #ffffff;
+  --texto: #1f2430;
+  --texto-suave: #7a7f8c;
+  --borde: #e6e6e1;
+  --primario: #3f3fb0;
+  --primario-oscuro: #33339a;
+  --verde: #1e9e4a;
+  --rojo: #c8321e;
+  --ambar: #d9822b;
+  --radio: 12px;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Montserrat", Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { max-width: 100%; height: auto; }
+
+.contenedor {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- 1. Logo ---------- */
+.encabezado { padding: 24px 0 16px; }
+
+.logo {
+  display: inline-block;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+.logo span { font-weight: 700; }
+
+.logo img,
+.logo-img {
+  height: 55px !important;
+  max-height: 55px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  display: block;
+  object-fit: contain;
+}
+
+.lema {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* ---------- 2. Navegación ---------- */
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--borde);
+  margin-bottom: 32px;
+}
+
+.menu ul { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.menu ul a {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.menu ul a:hover { background: #ebebf7; }
+.menu ul a.activo { background: var(--primario); color: var(--blanco); }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-primario { background: var(--primario); color: var(--blanco); border: 1px solid var(--primario); }
+.btn-primario:hover { background: var(--primario-oscuro); }
+.btn-borde { background: var(--blanco); color: var(--primario); border: 1px solid var(--primario); }
+.btn-borde:hover { background: #ebebf7; }
+.btn-bloque { display: block; width: 100%; padding: 12px; }
+
+a:focus-visible, .btn:focus-visible {
+  outline: 3px solid #9b9be0;
+  outline-offset: 2px;
+}
+
+/* ---------- Estructura principal ---------- */
+.cuerpo {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 20px 22px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- 3. Noticias ---------- */
+.noticias h1 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.noticias .tarjeta { margin-bottom: 20px; }
+
+.noticias time {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.noticias h2 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.noticias p { color: #444a58; font-size: 0.92rem; }
+
+/* ---------- 4. Barra lateral ---------- */
+.lateral { display: flex; flex-direction: column; gap: 20px; }
+
+.lateral h3 { font-size: 1rem; margin-bottom: 8px; }
+.lateral p { color: var(--texto-suave); font-size: 0.85rem; margin-bottom: 14px; }
+
+.datos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.datos small { display: block; color: var(--texto-suave); font-size: 0.72rem; }
+.dato { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.verde { color: var(--verde); }
+.rojo { color: var(--rojo); }
+.ambar { color: var(--ambar); }
+
+.lateral .etiqueta {
+  font-weight: 600;
+  color: var(--texto);
+  margin-bottom: 6px;
+}
+
+.barra {
+  height: 8px;
+  background: #e8e8e3;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.barra-relleno { height: 100%; background: var(--verde); border-radius: 99px; }
+
+/* ---------- 5. Pie ---------- */
+.pie {
+  margin-top: 40px;
+  padding: 20px 0 32px;
+  border-top: 1px solid var(--borde);
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 800px) {
+  .cuerpo { grid-template-columns: 1fr; }
+  .menu { justify-content: center; }
+  .encabezado { text-align: center; }
+  .logo img,
+  .logo-img { margin: 0 auto; }
+}
+/* ---------- Ajuste para evitar recorte lateral en móvil ---------- */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.noticias,
+.lateral,
+.tarjeta {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .contenedor {
+    padding: 0 16px;
+  }
+  .cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .menu ul {
+    justify-content: center;
+  }
+  .tarjeta {
+    padding: 16px;
+  }
+}
+/* =====================================================================
+   Clases agregadas al separar frontend / backend.
+   Reemplazan los estilos que antes estaban escritos "en línea" (style="")
+   dentro de cada página PHP. Se ven exactamente igual.
+   ===================================================================== */
+
+/* Mientras se verifica la sesión, la página no se muestra */
+body.cargando .contenedor { visibility: hidden; }
+.oculto { display: none !important; }
+
+/* Mensaje de éxito / error que devuelve la API */
+.mensaje { margin-bottom: 20px; border-left: 4px solid var(--verde); }
+.mensaje.error { border-left-color: var(--rojo); }
+
+/* Título de sección con selector de ciclo a la derecha */
+.barra-titulo {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+}
+.barra-titulo h1 { margin-bottom: 0; }
+.filtro { display: flex; align-items: center; gap: 8px; }
+.filtro label { font-size: 0.85rem; font-weight: 600; }
+
+/* Campos de formulario */
+.control {
+  width: 100%; padding: 9px; margin-bottom: 10px;
+  border: 1px solid var(--borde); border-radius: 8px;
+  font-family: inherit; background: #fff;
+}
+.control-chico {
+  padding: 6px 10px; border: 1px solid var(--borde); border-radius: 8px;
+  font-family: inherit; background: #fff;
+}
+.ayuda { display: block; color: var(--texto-suave); font-size: 0.76rem; margin: -6px 0 10px; }
+.check { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; margin-bottom: 12px; cursor: pointer; }
+
+/* Tablas */
+.tabla-scroll { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.tabla tr { border-bottom: 1px solid var(--borde); }
+.tabla th { text-align: left; }
+.tabla th, .tabla td { padding: 10px 6px; }
+.tabla .fuerte { font-weight: 600; }
+.tabla .suave { color: var(--texto-suave); }
+.tabla .estado { font-weight: 600; text-transform: capitalize; }
+.tabla .acciones { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabla select, .tabla input[type="text"] {
+  padding: 6px 8px; border: 1px solid var(--borde); border-radius: 6px;
+  font-family: inherit; font-size: 0.85rem;
+}
+.tabla input[type="text"] { width: 100%; }
+
+/* Botones */
+.btn-chico { padding: 5px 10px; font-size: 0.78rem; }
+.btn-peligro { border-color: var(--rojo); color: var(--rojo); }
+.btn-link { background: none; border: none; color: var(--rojo); cursor: pointer; font-size: 0.8rem; font-weight: 600; font-family: inherit; }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+/* Tarjetas de clase */
+.codigo-clase {
+  background: #eef2ff; color: var(--primario); padding: 3px 8px;
+  border-radius: 6px; font-weight: 700; letter-spacing: 2px;
+}
+.inscritos { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--borde); }
+.inscritos li { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; font-size: 0.88rem; }
+
+/* Pase QR / PIN */
+.pin-grande { font-size: 3.2rem; font-weight: 700; letter-spacing: 8px; color: var(--primario); margin: 10px 0; }
+.qr-img { border: 1px solid var(--borde); border-radius: 12px; padding: 10px; background: #fff; }
+.input-pin { font-size: 1.1rem; text-align: center; letter-spacing: 4px; font-weight: 700; padding: 10px; }
+.input-codigo { text-align: center; text-transform: uppercase; letter-spacing: 3px; font-weight: 700; padding: 10px; }
+
+/* En tablas no se parten las palabras a la mitad (la tarjeta hace scroll horizontal) */
+.tabla th, .tabla td { overflow-wrap: normal; word-break: normal; }
+.tabla td:first-child { white-space: nowrap; }
+
+/* =====================================================================
+   PÁGINA PRINCIPAL · secciones extra (slider, cifras, pasos, accesos)
+   Usan las mismas variables de color, radios y sombras del sitio.
+   ===================================================================== */
+
+/* ---------- Slider ----------
+   Tarjeta blanca como el resto del sitio; el color solo va en acentos
+   (etiqueta, ilustración, botones y puntos). */
+.slider {
+  position: relative;
+  overflow: hidden;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+/* Franja de color arriba que cambia según la diapositiva */
+.slider::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--acento, var(--primario));
+  transition: background 0.4s;
+  z-index: 1;
+}
+.slider[data-acento="verde"] { --acento: var(--verde); }
+.slider[data-acento="ambar"] { --acento: var(--ambar); }
+
+.slider-pista {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+.slide {
+  min-width: 100%;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 28px;
+  padding: 36px 72px 44px;
+  min-height: 260px;
+}
+
+.slide-etiqueta {
+  display: inline-block;
+  background: #eef2ff;
+  color: var(--primario);
+  border-radius: 99px;
+  padding: 3px 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.slide-2 .slide-etiqueta { background: #e7f6ec; color: var(--verde); }
+.slide-3 .slide-etiqueta { background: #fbf0e4; color: var(--ambar); }
+
+.slide h2 { font-size: 1.6rem; line-height: 1.25; margin-bottom: 10px; color: var(--texto); }
+.slide p  { font-size: 0.95rem; color: #444a58; margin-bottom: 20px; max-width: 470px; }
+.slide-botones { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.slide-ilustracion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f4fb;
+  border-radius: var(--radio);
+  padding: 16px;
+  height: 100%;
+  max-height: 210px;
+}
+.slide-2 .slide-ilustracion { background: #f1f9f4; }
+.slide-3 .slide-ilustracion { background: #fdf6ee; }
+.slide-ilustracion svg { width: 100%; max-width: 190px; height: auto; max-height: 178px; }
+
+/* Flechas y puntos */
+.slider-flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--borde);
+  background: var(--blanco);
+  color: var(--primario);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: background 0.15s;
+}
+.slider-flecha:hover { background: #ebebf7; }
+.slider-flecha:focus-visible, .slider-punto:focus-visible { outline: 3px solid #9b9be0; outline-offset: 2px; }
+.slider-flecha.anterior  { left: 16px; }
+.slider-flecha.siguiente { right: 16px; }
+
+.slider-puntos {
+  position: absolute;
+  bottom: 14px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 8px;
+}
+.slider-punto {
+  width: 8px; height: 8px;
+  border-radius: 99px;
+  border: none;
+  background: #d6d6ea;
+  cursor: pointer;
+  transition: width 0.25s, background 0.25s;
+}
+.slider-punto.activo { width: 24px; background: var(--acento, var(--primario)); }
+
+/* ---------- Franja de cifras ---------- */
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.cifra {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+}
+.cifra-icono {
+  flex-shrink: 0;
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  background: #eef2ff;
+  color: var(--primario);
+}
+.cifra-icono svg { width: 22px; height: 22px; }
+.cifra-icono.verde-suave { background: #e7f6ec; color: var(--verde); }
+.cifra-icono.ambar-suave { background: #fbf0e4; color: var(--ambar); }
+.cifra .dato { font-size: 1.45rem; }
+.cifra small { display: block; color: var(--texto-suave); font-size: 0.75rem; line-height: 1.3; }
+
+/* ---------- ¿Cómo funciona? ---------- */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.noticias .pasos .tarjeta { margin-bottom: 0; }
+.paso-num {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--primario);
+  color: var(--blanco);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+.noticias .pasos h2 { font-size: 0.98rem; margin-bottom: 6px; }
+.noticias .pasos p  { font-size: 0.85rem; }
+
+/* ---------- Barra lateral: accesos y calendario ---------- */
+.accesos { display: flex; flex-direction: column; gap: 8px; }
+.acceso {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+.acceso:hover { background: #f4f4fb; border-color: #c9c9ec; }
+.acceso small { display: block; font-weight: 500; color: var(--texto-suave); font-size: 0.75rem; }
+.acceso .flecha { color: var(--primario); font-size: 1.1rem; }
+
+.calendario li {
+  display: flex; gap: 12px; align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--borde);
+  font-size: 0.84rem;
+}
+.calendario li:last-child { border-bottom: none; }
+.cal-fecha {
+  flex-shrink: 0;
+  width: 46px;
+  text-align: center;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: var(--primario);
+  padding: 4px 0;
+  line-height: 1.1;
+}
+.cal-fecha strong { display: block; font-size: 1.1rem; }
+.cal-fecha span { font-size: 0.66rem; font-weight: 600; text-transform: uppercase; }
+.calendario li.pasado { opacity: 0.45; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 800px) {
+  .slide { grid-template-columns: 1fr; padding: 30px 22px 44px; text-align: center; min-height: 0; }
+  .slide p { margin-left: auto; margin-right: auto; }
+  .slide-botones { justify-content: center; }
+  .slide-ilustracion, .slider-flecha { display: none; }
+  .cifras { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .pasos { grid-template-columns: 1fr; }
+}
+
+/* Si el usuario prefiere menos movimiento, no hay animaciones */
+@media (prefers-reduced-motion: reduce) {
+  .slider-pista, .slider-punto, .slider::before { transition: none; }
+}

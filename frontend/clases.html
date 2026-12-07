@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EdúTrack · Mis Clases</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3f3fb0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="EdúTrack">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=8">
+</head>
+<body class="cargando">
+  <div class="contenedor">
+
+    <header class="encabezado">
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="EdúTrack" class="logo-img" style="height: 55px; width: auto; max-width: 100%;">
+      </a>
+      <p class="lema">Bienvenido, <span id="nombre-usuario"></span> (<span id="rol-usuario"></span>)</p>
+    </header>
+
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">Principal</a></li>
+        <li class="solo-admin oculto"><a href="admin.html">Panel Admin</a></li>
+        <li><a href="clases.html" class="activo" id="nav-clases">Mis Clases</a></li>
+        <li><a href="panel.html">Pase de lista</a></li>
+      </ul>
+      <a href="#" class="btn btn-borde" data-cerrar-sesion>Cerrar sesión</a>
+    </nav>
+
+    <div id="mensaje"></div>
+
+    <div class="cuerpo">
+      <main class="noticias">
+        <div class="barra-titulo">
+          <h1 id="titulo">Mis Clases</h1>
+          <form method="GET" action="clases.html" class="filtro">
+            <label for="ciclo">Ciclo escolar:</label>
+            <select id="ciclo" name="ciclo" class="control-chico" onchange="this.form.submit()"></select>
+          </form>
+        </div>
+
+        <!-- clases.js crea una tarjeta por cada clase -->
+        <div id="lista-clases">
+          <div class="tarjeta"><p>Cargando...</p></div>
+        </div>
+      </main>
+
+      <aside class="lateral">
+        <section class="tarjeta">
+          <h3>Agregar nueva clase</h3>
+          <form data-api="clases.php" id="form-clase">
+            <input type="hidden" name="accion" value="crear_clase">
+            <select name="ciclo_escolar" id="ciclo-nueva-clase" class="control" required></select>
+            <input type="text" name="nombre_materia" class="control" placeholder="Nombre de la materia" required>
+            <input type="text" name="grupo" class="control" placeholder="Grupo (ej. 5A)" required>
+            <input type="text" name="horario" class="control" placeholder="Horario (ej. Mar y Jue 10:00 - 12:00)" required>
+
+            <!-- Solo el admin elige el maestro de la clase -->
+            <select name="maestro_id" id="select-maestro" class="control solo-admin oculto" disabled>
+              <option value="">Asignar a maestro...</option>
+            </select>
+
+            <button type="submit" class="btn btn-primario btn-bloque">Crear clase</button>
+          </form>
+        </section>
+
+        <!-- Cambio de contraseña (va a backend/api/cuenta.php) -->
+        <section class="tarjeta">
+          <h3>Cambiar contraseña</h3>
+          <form data-api="cuenta.php">
+            <input type="hidden" name="accion" value="cambiar_pass">
+            <input type="password" name="pass_actual" class="control" placeholder="Contraseña actual" required>
+            <input type="password" name="pass_nueva" class="control" placeholder="Nueva contraseña" required>
+            <input type="password" name="pass_conf" class="control" placeholder="Confirmar nueva contraseña" required>
+            <button type="submit" class="btn btn-borde btn-bloque">Actualizar contraseña</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="pie">
+      <p>Derechos reservados 2026 · EdúTrack</p>
+    </footer>
+  </div>
+
+  <script src="js/comun.js"></script>
+  <script src="js/clases.js"></script>
+</body>
+</html>

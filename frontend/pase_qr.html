@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EdúTrack · Pase de lista QR / PIN</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3f3fb0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="EdúTrack">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=8">
+</head>
+<body class="cargando">
+  <div class="contenedor">
+
+    <header class="encabezado">
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="EdúTrack" class="logo-img" style="height: 55px; width: auto; max-width: 100%;">
+      </a>
+      <p class="lema">Pase de lista rápido · <span id="titulo-clase"></span></p>
+    </header>
+
+    <nav class="menu">
+      <ul>
+        <li><a href="clases.html">Mis Clases</a></li>
+        <li><a href="panel.html" id="nav-manual">Lista manual</a></li>
+        <li><a href="pase_qr.html" class="activo" id="nav-qr">Pase QR / PIN</a></li>
+      </ul>
+      <a href="#" class="btn btn-borde" data-cerrar-sesion>Cerrar sesión</a>
+    </nav>
+
+    <div id="mensaje"></div>
+
+    <div class="cuerpo">
+      <main class="noticias">
+
+        <!-- A) Hay una sesión activa: se muestra PIN, QR y reloj -->
+        <div class="tarjeta oculto" id="vista-activa" style="text-align: center; padding: 32px 24px;">
+          <p style="color: var(--texto-suave); font-weight: 600; margin-bottom: 6px;">Escanea el código o ingresa el PIN en tu portal</p>
+          <div class="pin-grande" id="pin"></div>
+
+          <div style="margin: 18px 0;">
+            <img id="img-qr" alt="Código QR de asistencia" class="qr-img" width="242" height="242">
+          </div>
+
+          <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 18px;">
+            Tiempo restante: <span id="reloj" style="color: var(--rojo);">--:--</span>
+          </p>
+
+          <form data-api="pase_qr.php"
+                data-confirmar="¿Cerrar el pase de lista y marcar falta automática a quienes no se registraron?">
+            <input type="hidden" name="accion" value="cerrar">
+            <input type="hidden" name="sesion_id" id="input-sesion-id">
+            <input type="hidden" name="clase_id" class="input-clase">
+            <input type="hidden" name="fecha" class="input-fecha">
+            <button type="submit" class="btn btn-primario">Cerrar y marcar faltas a ausentes</button>
+          </form>
+        </div>
+
+        <!-- B) No hay sesión activa: formulario para iniciar -->
+        <div class="tarjeta oculto" id="vista-inicio" style="text-align: center; padding: 32px 24px;">
+          <h2>Iniciar pase de lista rápido</h2>
+          <p style="margin: 10px 0 20px; color: var(--texto-suave);">
+            Genera un código QR y un PIN temporal para la fecha <strong id="texto-fecha"></strong>.
+          </p>
+          <form data-api="pase_qr.php" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center;">
+            <input type="hidden" name="accion" value="iniciar">
+            <input type="hidden" name="clase_id" class="input-clase">
+            <input type="hidden" name="fecha" class="input-fecha">
+            <label for="minutos" style="font-weight: 600;">Duración:</label>
+            <select id="minutos" name="minutos" class="control-chico" style="padding: 9px;">
+              <option value="3">3 minutos</option>
+              <option value="5" selected>5 minutos</option>
+              <option value="10">10 minutos</option>
+              <option value="15">15 minutos</option>
+            </select>
+            <button type="submit" class="btn btn-primario">Generar QR y PIN</button>
+          </form>
+        </div>
+      </main>
+
+      <aside class="lateral">
+        <section class="tarjeta">
+          <h3>Registrados en vivo (<span id="cont-presentes">0</span> / <span id="cont-total">0</span>)</h3>
+          <ul id="lista-presentes" style="margin-top: 10px; font-size: 0.9rem;">
+            <li style="color: var(--texto-suave);">Esperando registros...</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="pie">
+      <p>Derechos reservados 2026 · EdúTrack</p>
+    </footer>
+  </div>
+
+  <script src="js/comun.js"></script>
+  <script src="js/pase_qr.js"></script>
+</body>
+</html>

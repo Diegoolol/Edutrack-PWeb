@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EdúTrack · Panel Administrador</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3f3fb0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="EdúTrack">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=8">
+</head>
+<body class="cargando">
+  <div class="contenedor">
+
+    <header class="encabezado">
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="EdúTrack" class="logo-img" height="55" style="height: 55px !important; max-height: 55px !important; width: auto !important; max-width: 100% !important;">
+      </a>
+      <p class="lema">Administración del sistema · <span id="nombre-usuario"></span></p>
+    </header>
+
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html" data-con-ciclo>Principal</a></li>
+        <li><a href="admin.html?seccion=maestros" data-con-ciclo id="nav-maestros">Maestros</a></li>
+        <li><a href="admin.html?seccion=alumnos" data-con-ciclo id="nav-alumnos">Alumnos</a></li>
+        <li><a href="clases.html" data-con-ciclo>Clases</a></li>
+      </ul>
+      <a href="#" class="btn btn-borde" data-cerrar-sesion>Cerrar sesión</a>
+    </nav>
+
+    <!-- Mensajes de la API (éxito / error) -->
+    <div id="mensaje"></div>
+
+    <div class="cuerpo">
+      <main class="noticias">
+        <div class="barra-titulo">
+          <h1 id="titulo-seccion">Gestión de Maestros</h1>
+          <!-- Formulario GET normal: recarga la página con ?ciclo= -->
+          <form method="GET" action="admin.html" class="filtro">
+            <input type="hidden" name="seccion" id="input-seccion">
+            <label for="ciclo">Ciclo:</label>
+            <select id="ciclo" name="ciclo" class="control-chico" onchange="this.form.submit()"></select>
+          </form>
+        </div>
+
+        <!-- admin.js llena esta tarjeta con la tabla de maestros o de alumnos -->
+        <div class="tarjeta tabla-scroll" id="contenido-tabla">
+          <p>Cargando...</p>
+        </div>
+      </main>
+
+      <aside class="lateral">
+        <!-- Formulario de maestro (sección maestros) -->
+        <section class="tarjeta oculto" id="tarjeta-maestro">
+          <h3>Registrar maestro</h3>
+          <form data-api="admin.php">
+            <input type="hidden" name="accion" value="crear_maestro">
+            <input type="text" name="nombre_completo" class="control" placeholder="Nombre completo" required>
+            <input type="text" name="username" class="control" placeholder="Usuario (ej. prof_garcia)" required>
+            <input type="password" name="password" class="control" placeholder="Contraseña inicial" required>
+            <button type="submit" class="btn btn-primario btn-bloque">Agregar maestro</button>
+          </form>
+        </section>
+
+        <!-- Formulario de alumno (sección alumnos) -->
+        <section class="tarjeta oculto" id="tarjeta-alumno">
+          <h3>Registrar alumno</h3>
+          <form data-api="admin.php">
+            <input type="hidden" name="accion" value="crear_alumno">
+            <input type="text" name="num_control" class="control" placeholder="Número de control" required>
+            <input type="text" name="nombre" class="control" placeholder="Nombre completo" required>
+            <select name="carrera" id="select-carrera" class="control" required>
+              <option value="" disabled selected>-- Selecciona una carrera --</option>
+            </select>
+            <button type="submit" class="btn btn-primario btn-bloque">Agregar alumno</button>
+          </form>
+        </section>
+
+        <!-- Mantenimiento y limpieza de la base de datos por ciclo -->
+        <section class="tarjeta" style="border-left: 4px solid var(--rojo);">
+          <h3>Mantenimiento por ciclo</h3>
+          <p style="font-size: 0.83rem; color: var(--texto-suave); margin-bottom: 10px;">
+            Elimina el historial de asistencias y sesiones QR de un ciclo concluido para evitar saturar la base de datos.
+          </p>
+          <form data-api="admin.php"
+                data-confirmar="¿Seguro que deseas borrar permanentemente el historial del ciclo seleccionado? Esta acción no se puede deshacer.">
+            <input type="hidden" name="accion" value="limpiar_ciclo">
+            <select name="ciclo_borrar" id="select-ciclo-borrar" class="control" required></select>
+            <label class="check">
+              <input type="checkbox" name="incluir_clases" value="1">
+              Eliminar también las clases e inscripciones de ese ciclo
+            </label>
+            <button type="submit" class="btn btn-borde btn-bloque btn-peligro">
+              Limpiar historial del ciclo
+            </button>
+          </form>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="pie">
+      <p>Derechos reservados 2026 · EdúTrack</p>
+    </footer>
+  </div>
+
+  <script src="js/comun.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
